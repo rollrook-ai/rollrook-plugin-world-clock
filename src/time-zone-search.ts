@@ -11,15 +11,12 @@ export interface NamedZone {
 }
 
 /**
- * Finding cities and zones by what people type, offline: cities time zones
- * are named after, fixed offsets from UTC ("UTC+8", "GMT-5:30", "+8"),
- * abbreviations ("PST") and zone names ("Pacific"), as RollRook's own
- * settings do.
+ * Finding zones by what people type, offline: fixed offsets from UTC
+ * ("UTC+8", "GMT-5:30", "+8"), abbreviations ("PST") and zone names
+ * ("Pacific"); cities come from `system.search_cities`. A few common cities
+ * are offered before anything is typed.
  */
 export class TimeZoneSearch {
-    /** The most cities a search returns. */
-    static readonly CITY_RESULT_LIMIT = 6;
-
     /** The most zones a search returns. */
     static readonly ZONE_RESULT_LIMIT = 6;
 
@@ -62,28 +59,6 @@ export class TimeZoneSearch {
 
     private static list_zone_ids: string[] | undefined = undefined;
     private static list_named_zones: NamedZone[] | undefined = undefined;
-
-    /**
-     * The cities time zones are named after whose name or identifier holds
-     * the query, those whose name starts with it first.
-     *
-     * @param query - what the user typed
-     * @returns the cities, at most `CITY_RESULT_LIMIT`
-     */
-    static cities(query: string): WorldClockCity[] {
-        const trimmed = query.trim().toLowerCase();
-        if (trimmed === "") {
-            return [];
-        }
-        const list_matches = [
-            ...TimeZoneSearch.LIST_COMMON_CITIES,
-            ...TimeZoneSearch.zone_ids().map((time_zone_id: string) => WorldClock.city_for_zone(time_zone_id)),
-        ].filter((city: WorldClockCity) =>
-            city.name.toLowerCase().includes(trimmed) || city.time_zone_id.toLowerCase().includes(trimmed));
-        const list_prefixed = list_matches.filter((city: WorldClockCity) => city.name.toLowerCase().startsWith(trimmed));
-        const list_rest = list_matches.filter((city: WorldClockCity) => !list_prefixed.includes(city));
-        return TimeZoneSearch.unique([...list_prefixed, ...list_rest]).slice(0, TimeZoneSearch.CITY_RESULT_LIMIT);
-    }
 
     /**
      * The zones a query names as zones rather than cities: an offset, an
@@ -181,15 +156,5 @@ export class TimeZoneSearch {
             timeZoneName: style,
         }).formatToParts(date);
         return parts.find((part: Intl.DateTimeFormatPart) => part.type === "timeZoneName")?.value ?? "";
-    }
-
-    private static unique(list_cities: WorldClockCity[]): WorldClockCity[] {
-        const set_seen = new Set<string>();
-        return list_cities.filter((city: WorldClockCity) => {
-            const key = `${city.name}|${city.time_zone_id}`;
-            const is_new = !set_seen.has(key);
-            set_seen.add(key);
-            return is_new;
-        });
     }
 }

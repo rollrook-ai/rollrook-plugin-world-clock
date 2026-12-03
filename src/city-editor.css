@@ -2,6 +2,7 @@ html,
 body {
     height: 100%;
     margin: 0;
+    padding: 0;
     overflow: hidden;
 }
 
@@ -354,4 +355,49 @@ button.icon-button svg {
         animation: none;
         transition: none;
     }
+}
+
+/* In Settings: the plugin's pane, as wide as Settings, as tall as what it holds */
+
+html:has(body.is-settings),
+body.is-settings {
+    height: auto;
+    background: transparent;
+}
+
+body.is-settings {
+    display: block;
+    padding: 4px 0 8px;
+}
+
+body.is-settings .header {
+    display: none;
+}
+
+body.is-settings .cities {
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+}
+
+body.is-settings .search {
+    margin: 10px 0 0;
+}
+
+body.is-settings .results {
+    padding: 4px 0 0;
+    overflow: visible;
+}
+
+body.is-settings .results h2 {
+    margin-left: 4px;
+}
+
+body.is-settings .city-row:not(.is-dragging) {
+    background: transparent;
+}
+
+body.is-settings .city-row:not(.is-dragging):hover,
+body.is-settings .city-row:not(.is-dragging):focus-visible {
+    background: var(--rr-hover);
 }

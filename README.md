@@ -1,6 +1,6 @@
 # rollrook-plugin-world-clock
 
-The world clock along RollRook's footbar: the time in the cities you choose, on a seven-segment display, with a picker to add, remove and reorder them. It ships built into RollRook as `rollrook.world-clock`, and is open source as an example of a plugin with a footbar view, a popover and a setting.
+The world clock along RollRook's footbar: the time in the cities you choose, on a seven-segment display, with an editor to add, remove and reorder them in its Settings pane and in a popover the clock opens. It ships built into RollRook as `rollrook.world-clock`, and is open source as an example of a plugin with a footbar view, a popover, a settings view and a setting.
 
 ## Usage
 

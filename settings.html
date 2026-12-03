@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World Clock</title>
+  </head>
+  <body>
+    <header class="header">
+      <h1>World Clock</h1>
+    </header>
+    <ol id="cities" class="cities" aria-label="Cities"></ol>
+    <label class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.4 10.4 3.4 3.4" /></svg>
+      <input id="query" type="search" placeholder="Add City or Time Zone" autocomplete="off" spellcheck="false" />
+    </label>
+    <div id="results" class="results">
+      <h2 id="results-title">Common Cities</h2>
+      <ul id="result-list" class="result-list"></ul>
+    </div>
+    <script type="module" src="/src/settings-pane.ts"></script>
+  </body>
+</html>

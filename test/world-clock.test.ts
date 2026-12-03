@@ -51,11 +51,6 @@ describe("WorldClock", () => {
 });
 
 describe("TimeZoneSearch", () => {
-    it("finds cities by name, those starting with the query first", () => {
-        const list_cities = TimeZoneSearch.cities("lon");
-        expect(list_cities[0]?.name).toBe("London");
-    });
-
     it("reads offsets as fixed zones", () => {
         expect(TimeZoneSearch.zones("UTC+8")[0]).toEqual({ name: "UTC+8", time_zone_id: "GMT+0800" });
         expect(TimeZoneSearch.zones("gmt-5:30")[0]).toEqual({ name: "UTC-5:30", time_zone_id: "GMT-0530" });

@@ -6,8 +6,25 @@
   "publisher": "rollrook",
   "icon": "icon.svg",
   "views": [
-    { "id": "clock", "slot": "footbar", "entry": "footbar.html", "align": "trailing" },
-    { "id": "cities", "slot": "popover", "entry": "popover.html", "width": 320, "height": 420 }
+    {
+      "id": "clock",
+      "slot": "footbar",
+      "entry": "footbar.html",
+      "align": "trailing"
+    },
+    {
+      "id": "cities",
+      "slot": "popover",
+      "entry": "popover.html",
+      "width": 320,
+      "height": 420
+    },
+    {
+      "id": "settings",
+      "slot": "settings",
+      "entry": "settings.html",
+      "height": 160
+    }
   ],
   "settings": [
     {
@@ -15,8 +32,14 @@
       "type": "json",
       "title": "Cities",
       "default": [
-        { "name": "Shanghai", "timeZoneId": "Asia/Shanghai" },
-        { "name": "San Francisco", "timeZoneId": "America/Los_Angeles" }
+        {
+          "name": "Shanghai",
+          "timeZoneId": "Asia/Shanghai"
+        },
+        {
+          "name": "San Francisco",
+          "timeZoneId": "America/Los_Angeles"
+        }
       ]
     }
   ],
