@@ -1,4 +1,4 @@
-import type { JsonValue } from "@rollrook/sdk";
+import type { JsonValue } from "@rollrook-ai/sdk";
 
 /** A city the world clock keeps the time of. */
 export interface WorldClockCity {

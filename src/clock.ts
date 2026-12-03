@@ -1,13 +1,13 @@
-import "@rollrook/sdk/theme.css";
+import "@rollrook-ai/sdk/theme.css";
 import "./clock.css";
-import { SegmentDisplay, events, settings, theme, ui } from "@rollrook/sdk";
-import type { SettingValues } from "@rollrook/sdk";
+import { SegmentDisplay, events, settings, theme, ui } from "@rollrook-ai/sdk";
+import type { SettingValues } from "@rollrook-ai/sdk";
 import manifest from "../rollrook-plugin.json";
 import { WorldClock } from "./world-clock.js";
 import type { WorldClockCity } from "./world-clock.js";
 
 if (import.meta.env.DEV) {
-    const { MockHost } = await import("@rollrook/sdk/mock");
+    const { MockHost } = await import("@rollrook-ai/sdk/mock");
     MockHost.install({ manifest });
 }
 

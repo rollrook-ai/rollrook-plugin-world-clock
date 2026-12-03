@@ -1,4 +1,4 @@
-import type { JsonValue } from "@rollrook/sdk";
+import type { JsonValue } from "@rollrook-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { TimeZoneSearch } from "../src/time-zone-search.js";
 import { WorldClock } from "../src/world-clock.js";

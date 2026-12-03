@@ -1,5 +1,5 @@
-import { events, settings, system, theme, ui } from "@rollrook/sdk";
-import type { City, SettingValues } from "@rollrook/sdk";
+import { events, settings, system, theme, ui } from "@rollrook-ai/sdk";
+import type { City, SettingValues } from "@rollrook-ai/sdk";
 import { TimeZoneSearch } from "./time-zone-search.js";
 import { WorldClock } from "./world-clock.js";
 import type { WorldClockCity } from "./world-clock.js";
