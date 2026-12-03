@@ -1,7 +1,7 @@
 {
   "id": "rollrook.world-clock",
   "name": "World Clock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The time in the cities you choose, along the footbar.",
   "publisher": "rollrook",
   "icon": "icon.svg",
