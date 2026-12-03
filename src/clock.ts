@@ -24,6 +24,9 @@ class FootbarClock {
     static readonly MINUTE_MS = 60_000;
     /** A little past the minute, so the new minute has surely begun. */
     static readonly TICK_MARGIN_MS = 20;
+    /** The smallest the line is scaled to when the cities do not fit even without weekdays. */
+    static readonly MIN_ZOOM = 0.6;
+    static readonly COMPACT_CLASS = "is-compact";
 
     private list_cities: WorldClockCity[] = [];
     private tick_timer: ReturnType<typeof setTimeout> | undefined = undefined;
@@ -52,7 +55,8 @@ class FootbarClock {
                 this.open_picker();
             }
         });
-        new ResizeObserver(() => this.report_width()).observe(this.root);
+        new ResizeObserver(() => this.fit()).observe(this.root);
+        new ResizeObserver(() => this.fit()).observe(document.documentElement);
         this.render();
     }
 
@@ -94,7 +98,7 @@ class FootbarClock {
         this.root.replaceChildren(...list_children);
         this.root.title = list_children.length === 1 && this.list_cities.length === 0 ? "Add a city to the world clock" : "";
         this.schedule_tick(now);
-        this.report_width();
+        this.fit();
     }
 
     private schedule_tick(now: Date): void {
@@ -103,11 +107,25 @@ class FootbarClock {
         this.tick_timer = setTimeout(() => this.render(), until_next_minute + FootbarClock.TICK_MARGIN_MS);
     }
 
-    private report_width(): void {
-        const width = Math.ceil(this.root.getBoundingClientRect().width);
-        if (width > 0 && width !== this.reported_width) {
-            this.reported_width = width;
-            ui.width(width).catch((err: unknown) => console.error(err));
+    /**
+     * Ask the footbar for the line's full width, and fit it into the room given: without weekdays and
+     * with tighter gaps first, then scaled down, so every city stays in sight.
+     */
+    private fit(): void {
+        this.root.classList.remove(FootbarClock.COMPACT_CLASS);
+        this.root.style.zoom = "";
+        const natural_width = Math.ceil(this.root.getBoundingClientRect().width);
+        const room = document.documentElement.clientWidth;
+        if (natural_width > room) {
+            this.root.classList.add(FootbarClock.COMPACT_CLASS);
+            const compact_width = this.root.getBoundingClientRect().width;
+            if (compact_width > room) {
+                this.root.style.zoom = String(Math.max(FootbarClock.MIN_ZOOM, room / compact_width));
+            }
+        }
+        if (natural_width > 0 && natural_width !== this.reported_width) {
+            this.reported_width = natural_width;
+            ui.width(natural_width).catch((err: unknown) => console.error(err));
         }
     }
 

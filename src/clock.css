@@ -84,3 +84,15 @@ body {
     stroke-width: 1.5;
     stroke-linecap: round;
 }
+
+.clock.is-compact {
+    padding: 0 8px;
+}
+
+.clock.is-compact .weekday {
+    display: none;
+}
+
+.clock.is-compact .separator {
+    margin: 0 8px;
+}
