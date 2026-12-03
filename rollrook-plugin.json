@@ -45,5 +45,5 @@
   ],
   "permissions": [],
   "minRollRook": "0.7.0",
-  "repository": "https://github.com/rollrook-ai/rollrook-sdk"
+  "repository": "https://github.com/rollrook-ai/rollrook-plugin-world-clock"
 }
