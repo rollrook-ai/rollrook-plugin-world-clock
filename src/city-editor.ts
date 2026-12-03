@@ -27,8 +27,6 @@ export class CityEditor {
     static readonly ROW_MOVE_MS = 200;
     static readonly ROW_LEAVE_MS = 180;
     static readonly MINUTE_MS = 60_000;
-    static readonly COMMON_TITLE = "Common Cities";
-    static readonly RESULTS_TITLE = "Results";
     /** How long typing pauses before the search runs. */
     static readonly SEARCH_DELAY_MS = 150;
     /** The tallest a settings pane grows. */
@@ -47,7 +45,6 @@ export class CityEditor {
     private minute_timer: ReturnType<typeof setTimeout> | undefined = undefined;
     private readonly city_list = CityEditor.element("cities");
     private readonly query = CityEditor.input("query");
-    private readonly results_title = CityEditor.element("results-title");
     private readonly result_list = CityEditor.element("result-list");
     private readonly place: EditorPlace;
     private list_found_cities: City[] = [];
@@ -136,12 +133,6 @@ export class CityEditor {
         const map_tops = this.row_tops();
         const now = new Date();
         const list_rows: HTMLElement[] = this.list_cities.map((city: WorldClockCity, index: number) => this.city_row(city, index, now));
-        if (list_rows.length === 0) {
-            const empty = document.createElement("li");
-            empty.className = "empty-cities";
-            empty.textContent = "No cities";
-            list_rows.push(empty);
-        }
         this.city_list.replaceChildren(...list_rows);
         this.animate_moves(map_tops);
         this.schedule_minute(now);
@@ -313,21 +304,13 @@ export class CityEditor {
         results.hidden = text === "" && this.place === "settings";
         if (text === "") {
             this.list_results = TimeZoneSearch.LIST_COMMON_CITIES.map((city: WorldClockCity) => ({ kind: "city", city }));
-            this.results_title.textContent = CityEditor.COMMON_TITLE;
         } else {
             this.list_results = [
                 ...this.list_found_cities.map((city: City): SearchResult => ({ kind: "city", city })),
                 ...TimeZoneSearch.zones(text).map((city: WorldClockCity): SearchResult => ({ kind: "zone", city })),
             ];
-            this.results_title.textContent = CityEditor.RESULTS_TITLE;
         }
-        if (this.list_results.length === 0) {
-            const none = document.createElement("li");
-            none.className = "no-results";
-            none.textContent = "No matches";
-            this.result_list.replaceChildren(none);
-            return;
-        }
+        results.classList.toggle("is-empty", this.list_results.length === 0);
         this.result_list.replaceChildren(...this.list_results.map((result: SearchResult, index: number) => this.result_row(result, index)));
     }
 

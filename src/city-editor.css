@@ -192,15 +192,6 @@ button.icon-button svg {
     stroke-linejoin: round;
 }
 
-.empty-cities {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 38px;
-    color: var(--rr-secondary-text);
-    font-size: 12px;
-}
-
 .search {
     display: flex;
     flex: none;
@@ -257,16 +248,14 @@ button.icon-button svg {
 .results {
     flex: 1;
     min-height: 0;
-    padding: 0 8px 8px;
+    margin: 4px 16px 0;
+    padding: 4px 0 8px;
+    border-top: 0.5px solid var(--rr-separator);
     overflow-y: auto;
 }
 
-.results h2 {
-    margin: 6px 8px 2px;
-    color: var(--rr-secondary-text);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
+.results.is-empty {
+    border-top-color: transparent;
 }
 
 .result-list {
@@ -332,12 +321,6 @@ button.icon-button svg {
     text-overflow: ellipsis;
 }
 
-.no-results {
-    padding: 8px;
-    color: var(--rr-secondary-text);
-    font-size: 12px;
-}
-
 @keyframes row-in {
     from {
         opacity: 0;
@@ -385,12 +368,9 @@ body.is-settings .search {
 }
 
 body.is-settings .results {
+    margin: 8px 0 0;
     padding: 4px 0 0;
     overflow: visible;
-}
-
-body.is-settings .results h2 {
-    margin-left: 4px;
 }
 
 body.is-settings .city-row:not(.is-dragging) {
