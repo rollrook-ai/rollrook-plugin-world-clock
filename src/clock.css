@@ -1,0 +1,130 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+
+.clock {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    height: 100%;
+    padding: 0 14px;
+    white-space: nowrap;
+    outline: none;
+    transition: background-color 120ms var(--rr-ease);
+}
+
+.clock:hover {
+    background: var(--rr-hover);
+}
+
+.clock:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--rr-focus);
+}
+
+.city {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.city-name {
+    color: var(--rr-secondary-text);
+    font-size: 10.5px;
+    font-weight: 500;
+}
+
+.weekday {
+    color: var(--rr-tertiary-text);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.day-offset {
+    color: var(--rr-tertiary-text);
+    font-size: 9.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.separator {
+    flex: none;
+    width: 1px;
+    height: 11px;
+    margin: 0 12px;
+    background: var(--rr-separator);
+}
+
+.seven-segment {
+    display: block;
+    flex: none;
+    overflow: visible;
+}
+
+.segment-unlit {
+    fill: var(--rr-segment);
+    fill-opacity: 0.1;
+}
+
+.segment-lit,
+.segment-colons {
+    fill: var(--rr-segment);
+}
+
+html[data-rr-scheme="dark"] .segment-lit,
+html[data-rr-scheme="dark"] .segment-colons {
+    filter: drop-shadow(0 0 1.6px color-mix(in srgb, var(--rr-segment) 55%, transparent));
+}
+
+.segment-colons {
+    animation: colon-blink 2s linear infinite;
+    animation-delay: var(--blink-delay, 0ms);
+}
+
+@keyframes colon-blink {
+    0% {
+        opacity: 0;
+    }
+    4% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    54% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.empty {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    color: var(--rr-secondary-text);
+}
+
+.empty svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}

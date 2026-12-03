@@ -1,0 +1,26 @@
+{
+  "id": "rollrook.world-clock",
+  "name": "World Clock",
+  "version": "1.0.0",
+  "description": "The time in the cities you choose, along the footbar.",
+  "publisher": "rollrook",
+  "icon": "icon.svg",
+  "views": [
+    { "id": "clock", "slot": "footbar", "entry": "footbar.html", "align": "trailing" },
+    { "id": "cities", "slot": "popover", "entry": "popover.html", "width": 320, "height": 420 }
+  ],
+  "settings": [
+    {
+      "key": "cities",
+      "type": "json",
+      "title": "Cities",
+      "default": [
+        { "name": "Shanghai", "timeZoneId": "Asia/Shanghai" },
+        { "name": "San Francisco", "timeZoneId": "America/Los_Angeles" }
+      ]
+    }
+  ],
+  "permissions": [],
+  "minRollRook": "0.7.0",
+  "repository": "https://github.com/rollrook-ai/rollrook-sdk"
+}
