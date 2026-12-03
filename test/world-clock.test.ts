@@ -1,6 +1,5 @@
 import type { JsonValue } from "@rollrook/sdk";
 import { describe, expect, it } from "vitest";
-import { SevenSegment } from "../src/seven-segment.js";
 import { TimeZoneSearch } from "../src/time-zone-search.js";
 import { WorldClock } from "../src/world-clock.js";
 
@@ -66,27 +65,5 @@ describe("TimeZoneSearch", () => {
 
     it("finds zones by generic name", () => {
         expect(TimeZoneSearch.zones("Pacific Time").map((zone) => zone.name)).toContain("Pacific Time");
-    });
-});
-
-describe("SevenSegment", () => {
-    it("measures text as the native display does", () => {
-        const display = new SevenSegment(9);
-        const digit = 9 * 0.58;
-        const colon = 9 * 0.26;
-        expect(display.width_of("09:41")).toBeCloseTo(digit * 4 + colon + 9 * 0.2 * 4 + 9 * 0.08, 5);
-    });
-
-    it("lights a digit's segments and leaves the rest faint", () => {
-        const svg = new SevenSegment(9).render("1");
-        const lit = svg.querySelector(".segment-lit")?.getAttribute("d") ?? "";
-        const unlit = svg.querySelector(".segment-unlit")?.getAttribute("d") ?? "";
-        expect(lit.match(/Z/g)).toHaveLength(2);
-        expect(unlit.match(/Z/g)).toHaveLength(5);
-    });
-
-    it("starts the blink on an even second", () => {
-        expect(SevenSegment.blink_delay_ms(10_500)).toBe(-500);
-        expect(SevenSegment.blink_delay_ms(11_250)).toBe(-1250);
     });
 });

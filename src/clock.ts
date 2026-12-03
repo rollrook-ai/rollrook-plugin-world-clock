@@ -1,9 +1,8 @@
 import "@rollrook/sdk/theme.css";
 import "./clock.css";
-import { events, settings, theme, ui } from "@rollrook/sdk";
+import { SegmentDisplay, events, settings, theme, ui } from "@rollrook/sdk";
 import type { SettingValues } from "@rollrook/sdk";
 import manifest from "../rollrook-plugin.json";
-import { SevenSegment } from "./seven-segment.js";
 import { WorldClock } from "./world-clock.js";
 import type { WorldClockCity } from "./world-clock.js";
 
@@ -30,7 +29,7 @@ class FootbarClock {
     private tick_timer: ReturnType<typeof setTimeout> | undefined = undefined;
     private reported_width = 0;
     private readonly root = FootbarClock.element("clock");
-    private readonly display = new SevenSegment(FootbarClock.DIGIT_HEIGHT);
+    private readonly display = new SegmentDisplay({ digit_height: FootbarClock.DIGIT_HEIGHT, is_blinking: true });
 
     async start(): Promise<void> {
         theme.follow();
@@ -94,7 +93,6 @@ class FootbarClock {
         }
         this.root.replaceChildren(...list_children);
         this.root.title = list_children.length === 1 && this.list_cities.length === 0 ? "Add a city to the world clock" : "";
-        this.root.style.setProperty("--blink-delay", `${SevenSegment.blink_delay_ms(Date.now())}ms`);
         this.schedule_tick(now);
         this.report_width();
     }

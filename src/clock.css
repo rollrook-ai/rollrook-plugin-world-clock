@@ -68,50 +68,6 @@ body {
     background: var(--rr-separator);
 }
 
-.seven-segment {
-    display: block;
-    flex: none;
-    overflow: visible;
-}
-
-.segment-unlit {
-    fill: var(--rr-segment);
-    fill-opacity: 0.1;
-}
-
-.segment-lit,
-.segment-colons {
-    fill: var(--rr-segment);
-}
-
-html[data-rr-scheme="dark"] .segment-lit,
-html[data-rr-scheme="dark"] .segment-colons {
-    filter: drop-shadow(0 0 1.6px color-mix(in srgb, var(--rr-segment) 55%, transparent));
-}
-
-.segment-colons {
-    animation: colon-blink 2s linear infinite;
-    animation-delay: var(--blink-delay, 0ms);
-}
-
-@keyframes colon-blink {
-    0% {
-        opacity: 0;
-    }
-    4% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 1;
-    }
-    54% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 0;
-    }
-}
-
 .empty {
     display: grid;
     place-items: center;
